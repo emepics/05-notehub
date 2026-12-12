@@ -8,6 +8,10 @@ A Vite application for browsing, creating and deleting notes. TanStack Query ref
 2. Set `VITE_NOTEHUB_TOKEN` to a dedicated disposable [NoteHub course token](https://notehub-public.goit.study/api/docs) in an untracked `.env.local`. This course configuration exposes the value to the browser. Use only disposable training data. Do not deploy private credentials.
 3. Run `npm run dev` and open the local URL printed by the framework.
 
+## Vercel deployment
+
+Set only NOTEHUB_TOKEN as a sensitive Production variable, without the Bearer prefix. Leave VITE_NOTEHUB_TOKEN unset on Vercel. The server function in api/notes.js adds the authorization header. Anyone using the demo can read, create and delete notes, so use a dedicated training collection with no private data.
+
 ## Checks
 
 Run `npm run lint` and `npm run build`. Use `npm run preview` for the production build.
