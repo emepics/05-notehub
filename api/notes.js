@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export default async function handler(req, res) {
-  const { id, page, search, tag } = req.query;
+  const { id, page, perPage = 12, search, tag } = req.query;
   if (!["GET", "POST", "DELETE"].includes(req.method))
     return res.status(405).end();
   if (
@@ -22,7 +22,7 @@ export default async function handler(req, res) {
       headers: { Authorization: "Bearer " + token },
       params:
         req.method === "GET" && !id
-          ? { page, perPage: 12, search, tag }
+          ? { page, perPage, search, tag }
           : undefined,
       data: req.method === "POST" ? req.body : undefined,
       maxRedirects: 0,
